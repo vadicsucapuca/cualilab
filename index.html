@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CualiLab · Aprende y desarrolla investigación cualitativa</title>
+<meta name="description" content="Aplicativo gratuito para aprender investigación cualitativa y desarrollar un estudio completo: entrevistas, codificación, saturación, matriz e informe en Word. Sin cuentas y sin servidor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#2D366F;--turq:#56C7C1;--turq-claro:#E4F6F5;--tinta:#1b2040;--gris:#5b6070;--fondo:#f6f8fb;--borde:#dfe3ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);background:var(--fondo);font-size:18px;line-height:1.55}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.2;margin:0}
+a{color:var(--azul)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.hero{background:var(--azul);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(86,199,193,.18)}
+.hero .wrap{padding-top:34px;padding-bottom:64px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-family:Lexend,sans-serif}
+.brand b{font-size:22px;display:block}.brand small{opacity:.8;font-size:14px}
+.badge{display:inline-block;margin-top:44px;background:rgba(86,199,193,.22);color:#c9f1ee;border:1px solid rgba(86,199,193,.5);padding:4px 12px;border-radius:99px;font-size:14px;font-weight:600;letter-spacing:.02em}
+.hero h1{font-size:clamp(32px,5vw,52px);margin:16px 0 14px;max-width:760px}
+.hero p.lead{font-size:20px;max-width:680px;opacity:.92;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:17px;border:2px solid transparent}
+.btn.prim{background:var(--turq);color:var(--azul)}
+.btn.prim:hover{background:#6fd6d0}
+.btn.sec{border-color:rgba(255,255,255,.55);color:#fff}
+.btn.sec:hover{background:rgba(255,255,255,.1)}
+.note{font-size:14px;opacity:.8;margin-top:14px}
+section{padding:52px 0 8px}
+section h2{font-size:28px;margin-bottom:8px;color:var(--azul)}
+section p.sub{color:var(--gris);margin:0 0 24px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:22px 22px 18px}
+.card h3{font-size:19px;margin-bottom:8px;color:var(--azul)}
+.card p{margin:0;color:#353a4f}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--turq-claro);display:grid;place-items:center;margin-bottom:12px}
+.ico svg{width:24px;height:24px;stroke:var(--azul);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;font:700 15px Lexend,sans-serif;display:grid;place-items:center}
+.step b{display:block;margin:6px 0 4px;font-family:Lexend,sans-serif;color:var(--azul)}
+.man{display:flex;gap:16px;align-items:flex-start}
+.man .pdf{flex:none;width:52px;height:64px;border-radius:8px;background:var(--azul);color:#fff;font:700 13px Lexend,sans-serif;display:grid;place-items:center}
+.man a.dl{display:inline-block;margin-top:10px;font-weight:600}
+.privacy{background:var(--turq-claro);border:1px solid #bfe9e6;border-left:6px solid var(--turq);border-radius:14px;padding:20px 22px}
+.privacy p{margin:0}
+footer{margin-top:60px;background:#fff;border-top:1px solid var(--borde);padding:34px 0 40px;font-size:15px;color:var(--gris)}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+footer h3{font-size:15px;color:var(--azul);margin-bottom:8px}
+footer p{margin:0 0 6px}
+.cita{font-size:14px;background:var(--fondo);border-radius:10px;padding:10px 12px}
+@media (max-width:560px){body{font-size:17px}.hero .wrap{padding-bottom:48px}.badge{margin-top:28px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="9" fill="#56C7C1"/><path d="M10 12h16M10 18h10M10 24h13" stroke="#2D366F" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="18" r="2.4" fill="#2D366F"/></svg>
+      <span><b>CualiLab</b><small>Investigación cualitativa</small></span>
+    </div>
+    <span class="badge">Versión piloto 2026 · Gratis y sin cuentas</span>
+    <h1>Aprende y haz tu investigación cualitativa, de la guía al informe</h1>
+    <p class="lead">Módulos con teoría citada, práctica guiada y un espacio de trabajo para cargar tus entrevistas, codificarlas y descargar tu informe en Word.</p>
+    <div class="btns">
+      <a class="btn prim" href="cualilab.html">Abrir CualiLab</a>
+      <a class="btn sec" href="cualilab.html" download="CualiLab_Aprende_Investigacion_Cualitativa.html">Descargar para usar sin internet</a>
+    </div>
+    <p class="note">Funciona en Chrome, Edge o Firefox. En el celular sirve para estudiar; para codificar, usa una computadora.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Qué puedes hacer</h2>
+    <p class="sub">Todo en un solo lugar, en español y con ejemplos.</p>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h8z"/></svg></div><h3>Aprender</h3><p>16 módulos en 5 niveles, de los fundamentos al análisis y el rigor, con preguntas de situación y un caso completo.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div><h3>Practicar</h3><p>Laboratorio para codificar y corregir preguntas, simulador de sustentación con cronómetro y examen final.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>Investigar</h3><p>Sube tus entrevistas en Word, anonimízalas, codifica, mira la saturación y la matriz, y arma el informe.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M16 3H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Llevar a Word</h3><p>Descarga tu informe en Word con seis anexos: guía, participantes, libro de códigos, saturación, matriz y memos.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cómo empezar</h2>
+    <p class="sub">No necesitas instalar nada ni crear una cuenta.</p>
+    <div class="steps">
+      <div class="step"><b>Abre CualiLab</b>Con el botón de arriba, o descárgalo para usarlo sin internet y ábrelo con doble clic.</div>
+      <div class="step"><b>Lee el manual</b>El manual completo explica cada paso, con capturas y qué hacer si algo sale distinto.</div>
+      <div class="step"><b>Guarda tu archivo</b>Al terminar cada sesión, pulsa «Guardar archivo de proyecto». Ese archivo es tu respaldo.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Manuales</h2>
+    <p class="sub">En PDF, para leer en pantalla o imprimir.</p>
+    <div class="grid">
+      <div class="card man"><div class="pdf">PDF</div><div><h3>Tu investigación en equipo con CualiLab</h3><p>Manual completo, paso a paso: del plan al informe en Word y la sustentación. 68 páginas.</p><a class="dl" href="Manual_completo_CualiLab_Investigacion_en_equipo.pdf">Abrir el manual completo</a></div></div>
+      <div class="card man"><div class="pdf">PDF</div><div><h3>Guía del estudiante</h3><p>Recorrido por todo CualiLab: aprender, practicar, investigar y consultar. 34 páginas.</p><a class="dl" href="Manual_CualiLab_Guia_del_estudiante.pdf">Abrir la guía</a></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="privacy">
+      <h2 style="font-size:22px;margin-bottom:8px">Tus datos no salen de tu computadora</h2>
+      <p>CualiLab no tiene servidor ni cuentas. Lo que haces queda en tu navegador y en los archivos que tú descargas. Para entrevistas con datos reales, usa la copia descargada y anonimiza antes de cargar.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h3>Autor</h3>
+      <p><b>Michael Vadic Sucapuca Flores</b></p>
+      <p>Docente de Metodología de la Investigación Cualitativa, Escuela Profesional de Gestión Pública y Desarrollo Social, Universidad Nacional de Moquegua.</p>
+      <p>Iniciativa docente; no es un producto oficial de la universidad.</p>
+    </div>
+    <div>
+      <h3>Créditos</h3>
+      <p>Elaborado con apoyo de inteligencia artificial (Claude, de Anthropic), bajo la dirección y revisión del autor.</p>
+      <p>El contenido académico cita sus fuentes en APA 7. Los casos de ejemplo y sus participantes son ficticios.</p>
+    </div>
+    <div>
+      <h3>Licencia</h3>
+      <p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>: puedes usarlo, compartirlo y adaptarlo dando crédito, sin fines comerciales y con la misma licencia.</p>
+      <p class="cita">Sucapuca Flores, M. V. (2026). <i>CualiLab: aprende y desarrolla investigación cualitativa</i> (versión piloto) [Aplicación web].</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
